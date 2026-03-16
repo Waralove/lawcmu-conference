@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1C2951">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>4th Law CMU International Conference 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --navy: #1C2951;
+    --navy2: #0E1A3A;
+    --gold: #B8922A;
+    --gold2: #D4AF5A;
+    --teal: #0F7A6E;
+    --red: #8B1A1A;
+    --bg: #F7F5F0;
+    --card: #ffffff;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --border: rgba(0,0,0,0.08);
+    --radius: 16px;
+    --font: 'Sarabun', sans-serif;
+    --serif: 'Cormorant Garamond', serif;
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── LAYOUT ── */
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 60px rgba(0,0,0,0.2);
+  }
+
+  /* ── STATUS BAR (ios style) ── */
+  .status-bar {
+    background: var(--navy);
+    padding: 12px 20px 8px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #fff;
+    font-weight: 600;
+    flex-shrink: 0;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy2) 55%, #2A1A0A 100%);
+    padding: 20px 20px 26px;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(184,146,42,0.1);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: 20px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(15,122,110,0.12);
+    pointer-events: none;
+  }
+  .conf-edition {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(184,146,42,0.2);
+    border: 1px solid rgba(184,146,42,0.4);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    margin-bottom: 10px;
+    color: var(--gold2);
+  }
+  .conf-univ { font-size: 11px; opacity: 0.7; margin-bottom: 5px; letter-spacing: 0.3px; }
+  .conf-title { font-family: var(--serif); font-size: 17px; font-weight: 600; line-height: 1.35; margin-bottom: 5px; }
+  .conf-theme { font-size: 11px; opacity: 0.75; line-height: 1.5; margin-bottom: 14px; font-style: italic; }
+  .conf-meta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .meta-item { font-size: 12px; opacity: 0.88; display: flex; align-items: center; gap: 5px; }
+
+  /* ── SCROLL AREA ── */
+  .screen {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+
+  /* ── PAGES ── */
+  .page { display: none; padding: 16px; animation: fadeIn 0.22s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 0.5px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .card-sm { padding: 12px 14px; }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight-box {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .hl-label { font-size: 10px; font-weight: 700; color: var(--gold2); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .hl-date { font-family: var(--serif); font-size: 28px; font-weight: 700; color: #fff; line-height: 1; }
+  .hl-sub { font-size: 12px; opacity: 0.75; margin-top: 4px; }
+  .countdown { display: flex; gap: 10px; margin-top: 12px; }
+  .cd-box { background: rgba(255,255,255,0.12); border-radius: 10px; padding: 8px; text-align: center; flex: 1; }
+  .cd-num { font-size: 22px; font-weight: 700; color: #fff; font-family: var(--serif); line-height: 1; }
+  .cd-lbl { font-size: 9px; color: rgba(255,255,255,0.6); margin-top: 3px; letter-spacing: 0.5px; }
+
+  /* ── STATS ── */
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+  .stat-card { background: var(--card); border-radius: 14px; padding: 14px 10px; text-align: center; border: 0.5px solid var(--border); }
+  .stat-num { font-size: 22px; font-weight: 700; }
+  .stat-lbl { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+  /* ── DEADLINE CARDS ── */
+  .deadline-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 8px;
+    border: 0.5px solid var(--border);
+    border-left: 3.5px solid var(--navy);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .dl-date { font-size: 11px; font-weight: 700; min-width: 80px; }
+  .dl-title { font-size: 12.5px; font-weight: 600; color: var(--text); }
+
+  /* ── PHASE CARDS ── */
+  .phase-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 0.5px solid var(--border);
+    border-left: 4px solid var(--navy);
+  }
+  .phase-card.p1 { border-left-color: #1C2951; }
+  .phase-card.p2 { border-left-color: #0F7A6E; }
+  .phase-card.p3 { border-left-color: #B8922A; }
+  .phase-card.p4 { border-left-color: #7C3AED; }
+  .phase-card.p5 { border-left-color: #8B1A1A; }
+  .phase-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .phase-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.4; }
+  .phase-en { font-size: 11px; font-weight: 400; color: var(--muted); }
+  .phase-period { font-size: 11px; color: var(--muted); font-weight: 500; background: #F3F4F6; padding: 3px 8px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; margin-left: 8px; }
+  .phase-activities { font-size: 12px; color: #374151; line-height: 1.7; margin-bottom: 8px; }
+  .milestone { font-size: 11.5px; color: var(--teal); font-weight: 600; margin-top: 3px; }
+  .milestone.red { color: var(--red); }
+  .milestone.gold { color: var(--gold); }
+  .milestone.star { color: var(--navy); font-size: 12px; }
+
+  /* ── SPEAKERS ── */
+  .speaker-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 10px;
+    border: 0.5px solid var(--border);
+  }
+  .track-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 8px;
+    border: 0.5px solid var(--border);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .track-icon { font-size: 28px; width: 44px; text-align: center; flex-shrink: 0; }
+  .track-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .track-th { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+  /* ── ABSTRACTS ── */
+  .abstract-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 10px;
+    border: 0.5px solid var(--border);
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+  }
+  .abstract-card:active { box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+  .abs-id { font-size: 10px; font-weight: 700; color: var(--teal); letter-spacing: 0.5px; margin-bottom: 4px; }
+  .abs-title { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.4; margin-bottom: 5px; }
+  .abs-title-en { font-size: 12px; color: var(--muted); line-height: 1.4; margin-bottom: 5px; font-style: italic; }
+  .abs-text { font-size: 12px; color: #374151; line-height: 1.65; display: none; margin-top: 8px; padding-top: 10px; border-top: 0.5px solid var(--border); }
+  .abs-text.open { display: block; }
+  .expand-btn { font-size: 11px; color: var(--navy); font-weight: 600; cursor: pointer; user-select: none; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+  .kw { background: #EFF6FF; color: #1D4ED8; font-size: 10px; padding: 2px 8px; border-radius: 12px; font-weight: 500; }
+  .abs-info-bar {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .abs-date-badge {
+    font-size: 10.5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  /* ── PRESENTERS ── */
+  .pres-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 8px;
+    border: 0.5px solid var(--border);
+  }
+  .pres-row { display: flex; gap: 10px; align-items: flex-start; }
+  .pres-num {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .pres-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .pres-affil { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .pres-desc { font-size: 12px; color: #374151; margin-top: 6px; line-height: 1.5; }
+  .pres-time { font-size: 11px; color: var(--teal); font-weight: 600; margin-top: 5px; }
+
+  /* ── VENUE ── */
+  .venue-hero {
+    background: linear-gradient(135deg, #dbeafe 0%, #ede9fe 100%);
+    border-radius: 14px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border: 0.5px solid rgba(99,102,241,0.2);
+  }
+  .info-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 9px 0;
+    border-bottom: 0.5px solid var(--border);
+    font-size: 13px;
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-icon { font-size: 16px; width: 24px; flex-shrink: 0; padding-top: 1px; }
+  .info-label { font-size: 11px; color: var(--muted); }
+  .info-val { font-weight: 500; color: var(--text); }
+  .room-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .room-card { background: var(--card); border-radius: 12px; padding: 12px; border: 0.5px solid var(--border); text-align: center; }
+  .room-name { font-size: 12.5px; font-weight: 600; color: var(--text); }
+  .room-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .room-dot { width: 8px; height: 8px; border-radius: 50%; margin: 6px auto 0; }
+  .wifi-box { background: linear-gradient(135deg, #EEF2FF, #E0E7FF); border-radius: 14px; padding: 14px; margin-bottom: 12px; border: 0.5px solid #C7D2FE; }
+  .wifi-title { font-size: 12px; font-weight: 700; color: #3730A3; margin-bottom: 8px; }
+  .wifi-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+  .contact-btn {
+    background: var(--navy);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 13.5px;
+    font-weight: 600;
+    width: 100%;
+    cursor: pointer;
+    font-family: var(--font);
+    margin-top: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── NAV BAR ── */
+  .nav-bar {
+    background: var(--card);
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    padding: 6px 0 calc(6px + var(--safe-bottom));
+    flex-shrink: 0;
+  }
+  .nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    cursor: pointer;
+    padding: 4px 2px;
+    background: none;
+    border: none;
+    font-family: var(--font);
+    transition: opacity 0.15s;
+  }
+  .nav-item:active { opacity: 0.6; }
+  .nav-icon { font-size: 19px; line-height: 1; }
+  .nav-label { font-size: 9.5px; color: var(--muted); font-weight: 500; line-height: 1; }
+  .nav-item.active .nav-label { color: var(--navy); font-weight: 700; }
+  .nav-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); margin: 1px auto 0; opacity: 0; transition: opacity 0.2s; }
+  .nav-item.active .nav-dot { opacity: 1; }
+
+  /* ── INFO BANNER ── */
+  .info-banner {
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 14px;
+    border: 0.5px solid;
+  }
+  .info-banner.blue { background: linear-gradient(135deg,#EFF6FF,#DBEAFE); border-color: #BFDBFE; }
+  .info-banner.amber { background: linear-gradient(135deg,#FEF9EE,#FEF3C7); border-color: #FDE68A; }
+  .info-banner.green { background: linear-gradient(135deg,#F0FDF4,#DCFCE7); border-color: #BBF7D0; }
+
+  /* ── TIMELINE DOTS ── */
+  .tl-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .tl-dot-col { display: flex; flex-direction: column; align-items: center; gap: 0; width: 20px; flex-shrink: 0; }
+  .tl-dot-circle { width: 12px; height: 12px; border-radius: 50%; margin-top: 4px; border: 2px solid #fff; flex-shrink: 0; }
+  .tl-line { width: 2px; flex: 1; min-height: 30px; }
+  .tl-content { flex: 1; }
+  .tl-date { font-size: 10.5px; font-weight: 700; color: var(--gold); letter-spacing: 0.3px; margin-bottom: 1px; }
+  .tl-title { font-size: 13px; font-weight: 600; color: var(--text); }
+  .tl-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+
+  /* ── SEARCH ── */
+  .search-wrap { position: relative; margin-bottom: 14px; }
+  .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 14px; pointer-events: none; }
+  .search-bar {
+    background: var(--card);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px 10px 36px;
+    font-size: 13px;
+    width: 100%;
+    color: var(--text);
+    font-family: var(--font);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-bar:focus { border-color: var(--navy); }
+
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 10px; font-weight: 600; }
+
+  /* ── SCROLL HINT ── */
+  .scroll-hint {
+    text-align: center;
+    padding: 8px 0 4px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- STATUS BAR -->
+  <div class="status-bar">
+    <span id="clock">9:41</span>
+    <span>⚖️ Law CMU Conf 2026</span>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="conf-edition">⚖️ 4th Law CMU International Conference</div>
+    <div class="conf-univ">Faculty of Law, Chiang Mai University · คณะนิติศาสตร์ มช.</div>
+    <div class="conf-title">"Global Perspectives on Social Justice and Sustainability: Challenges, Innovations, and Partnerships"</div>
+    <div class="conf-theme">มุมมองระดับโลกด้านความยุติธรรมทางสังคมและความยั่งยืน: ความท้าทาย นวัตกรรม และความร่วมมือ</div>
+    <div class="conf-meta">
+      <div class="meta-item">📅 20 พฤศจิกายน 2569</div>
+      <div class="meta-item">📍 คณะนิติศาสตร์ มช.</div>
+    </div>
+  </div>
+
+  <!-- SCREEN -->
+  <div class="screen" id="mainScreen">
+
+    <!-- ══════════════ HOME ══════════════ -->
+    <div id="page-home" class="page active">
+
+      <div class="highlight-box">
+        <div class="hl-label">วันจัดงาน · Conference Day</div>
+        <div class="hl-date">20 พ.ย. 2569</div>
+        <div class="hl-sub">Thursday, 20 November 2026 · Chiang Mai, Thailand</div>
+        <div class="countdown">
+          <div class="cd-box"><div class="cd-num" id="cd-d">–</div><div class="cd-lbl">DAYS</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-h">–</div><div class="cd-lbl">HRS</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-m">–</div><div class="cd-lbl">MINS</div></div>
+          <div class="cd-box"><div class="cd-num" id="cd-s">–</div><div class="cd-lbl">SECS</div></div>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-num" style="color:var(--navy);">5</div><div class="stat-lbl">Phases</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:var(--gold);">4</div><div class="stat-lbl">Tracks</div></div>
+        <div class="stat-card"><div class="stat-num" style="color:var(--teal);">🌍</div><div class="stat-lbl">International</div></div>
+      </div>
+
+      <div class="section-label">กำหนดการสำคัญ · Key Deadlines</div>
+
+      <div class="deadline-card" style="border-left-color:var(--navy);">
+        <div>
+          <div class="dl-date" style="color:var(--navy);">15 มี.ค. 2569</div>
+          <div class="dl-title">📢 ประกาศรับบทคัดย่อ · Call for Abstracts Opens</div>
+        </div>
+      </div>
+      <div class="deadline-card" style="border-left-color:var(--red);">
+        <div>
+          <div class="dl-date" style="color:var(--red);">31 พ.ค. 2569</div>
+          <div class="dl-title">📝 ปิดรับบทคัดย่อ · Abstract Submission Deadline</div>
+        </div>
+      </div>
+      <div class="deadline-card" style="border-left-color:var(--teal);">
+        <div>
+          <div class="dl-date" style="color:var(--teal);">30 มิ.ย. 2569</div>
+          <div class="dl-title">✅ ประกาศผลการพิจารณา · Notification of Acceptance</div>
+        </div>
+      </div>
+      <div class="deadline-card" style="border-left-color:var(--gold);">
+        <div>
+          <div class="dl-date" style="color:var(--gold);">1 ก.ค. 2569</div>
+          <div class="dl-title">🎟 เปิดลงทะเบียน · Registration Opens</div>
+        </div>
+      </div>
+      <div class="deadline-card" style="border-left-color:var(--gold);">
+        <div>
+          <div class="dl-date" style="color:var(--gold);">31 ส.ค. 2569</div>
+          <div class="dl-title">⚡ ปิดลงทะเบียน Early Bird</div>
+        </div>
+      </div>
+      <div class="deadline-card" style="border-left-color:#7C3AED;">
+        <div>
+          <div class="dl-date" style="color:#7C3AED;">30 ก.ย. 2569</div>
+          <div class="dl-title">📄 ปิดรับบทความฉบับเต็ม · Full Paper Deadline</div>
+        </div>
+      </div>
+      <div class="deadline-card" style="border-left-color:var(--muted);">
+        <div>
+          <div class="dl-date" style="color:var(--muted);">31 ต.ค. 2569</div>
+          <div class="dl-title">🔒 ปิดลงทะเบียนล่วงหน้า · Standard Registration Deadline</div>
+        </div>
+      </div>
+      <div class="deadline-card" style="border-left-color:var(--navy);">
+        <div>
+          <div class="dl-date" style="color:var(--navy);">8 พ.ย. 2569</div>
+          <div class="dl-title">📋 ประกาศตารางฉบับสมบูรณ์ · Final Program Announced</div>
+        </div>
+      </div>
+      <div class="deadline-card" style="border-left-color:var(--red); background: linear-gradient(135deg,#FFF5F5,#FEE2E2);">
+        <div>
+          <div class="dl-date" style="color:var(--red);font-size:13px;">⭐ 20 พ.ย. 2569</div>
+          <div class="dl-title" style="font-size:14px;">🎓 CONFERENCE DAY · วันจัดงาน</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════════════ TIMELINE ══════════════ -->
+    <div id="page-timeline" class="page">
+      <div class="section-label">แผนการดำเนินงาน · Work Plan 2569</div>
+
+      <div class="phase-card p1">
+        <div class="phase-header">
+          <div>
+            <div class="phase-name">Phase 1: Launch & Call for Abstracts</div>
+            <div class="phase-en">การเปิดตัวและประกาศรับบทคัดย่อ</div>
+          </div>
+          <div class="phase-period">มี.ค.–พ.ค. 2569</div>
+        </div>
+        <div class="phase-activities">
+          • ประชุมสรุปแผนและยืนยัน Keynote Speakers<br>
+          • เปิดตัวเว็บไซต์และสื่อประชาสัมพันธ์<br>
+          • ประชาสัมพันธ์ Call for Abstracts ผ่านช่องทางต่างๆ<br>
+          • ตอบข้อซักถามและกระตุ้นการส่งบทคัดย่อ
+        </div>
+        <div class="milestone">🔑 15 มี.ค. — ประกาศ Call for Abstracts</div>
+        <div class="milestone red">🔑 31 พ.ค. — ปิดรับบทคัดย่อ (Abstract Submission Deadline)</div>
+      </div>
+
+      <div class="phase-card p2">
+        <div class="phase-header">
+          <div>
+            <div class="phase-name">Phase 2: Abstract Review & Notification</div>
+            <div class="phase-en">การพิจารณาบทคัดย่อและแจ้งผล</div>
+          </div>
+          <div class="phase-period">มิ.ย. 2569</div>
+        </div>
+        <div class="phase-activities">
+          • คณะกรรมการคัดกรองและส่งบทคัดย่อให้ผู้ทรงคุณวุฒิ<br>
+          • กระบวนการพิจารณาบทคัดย่อ (Peer Review)<br>
+          • รวบรวมผลการพิจารณาและตัดสิน
+        </div>
+        <div class="milestone">🔑 30 มิ.ย. — ประกาศผลการพิจารณาบทคัดย่อ (Notification of Abstract Acceptance)</div>
+      </div>
+
+      <div class="phase-card p3">
+        <div class="phase-header">
+          <div>
+            <div class="phase-name">Phase 3: Registration & Full Paper</div>
+            <div class="phase-en">การลงทะเบียนและส่งบทความฉบับเต็ม</div>
+          </div>
+          <div class="phase-period">ก.ค.–ก.ย. 2569</div>
+        </div>
+        <div class="phase-activities">
+          • เปิดระบบลงทะเบียนสำหรับผู้เข้าร่วมทุกประเภท<br>
+          • ผู้นำเสนอที่ผ่านการคัดเลือกจัดทำบทความฉบับเต็ม<br>
+          • ประชาสัมพันธ์การลงทะเบียน Early Bird
+        </div>
+        <div class="milestone">🔑 1 ก.ค. — เปิดลงทะเบียน (Registration Opens)</div>
+        <div class="milestone red">🔑 31 ส.ค. — ปิดลงทะเบียน Early Bird</div>
+        <div class="milestone red">🔑 30 ก.ย. — ปิดรับบทความฉบับเต็ม (Full Paper Submission Deadline)</div>
+      </div>
+
+      <div class="phase-card p4">
+        <div class="phase-header">
+          <div>
+            <div class="phase-name">Phase 4: Final Preparations</div>
+            <div class="phase-en">การเตรียมการขั้นสุดท้าย</div>
+          </div>
+          <div class="phase-period">ต.ค.–พ.ย. 2569</div>
+        </div>
+        <div class="phase-activities">
+          • จัดทำตารางการประชุมฉบับสมบูรณ์ (Final Program)<br>
+          • จัดทำเอกสารประกอบการประชุม (E-Booklet)<br>
+          • ประสานงานสถานที่ ระบบออนไลน์ และเจ้าหน้าที่<br>
+          • ส่งอีเมลแจ้งกำหนดการสุดท้ายแก่ผู้เข้าร่วม
+        </div>
+        <div class="milestone red">🔑 31 ต.ค. — ปิดลงทะเบียนล่วงหน้า (Standard Registration Deadline)</div>
+        <div class="milestone gold">🔑 8 พ.ย. — ประกาศตารางการประชุมฉบับสมบูรณ์</div>
+      </div>
+
+      <div class="phase-card p5">
+        <div class="phase-header">
+          <div>
+            <div class="phase-name">Phase 5: Conference & Post-Event</div>
+            <div class="phase-en">วันจัดงานและกิจกรรมหลังงาน</div>
+          </div>
+          <div class="phase-period">พ.ย.–ธ.ค. 2569</div>
+        </div>
+        <div class="phase-activities">
+          • จัดเตรียมสถานที่และทดสอบระบบ (19 พ.ย.)<br>
+          • ดำเนินการจัดประชุมวิชาการ<br>
+          • ส่งอีเมลขอบคุณและแบบประเมิน<br>
+          • จัดทำและเผยแพร่ E-Proceedings
+        </div>
+        <div class="milestone red">🔑 19 พ.ย. — เตรียมสถานที่ (Venue Setup)</div>
+        <div class="milestone star">⭐ 20 พ.ย. — CONFERENCE DAY · วันจัดงาน</div>
+        <div class="milestone">🔑 ธ.ค. 2569 — เผยแพร่ E-Proceedings</div>
+      </div>
+    </div>
+
+    <!-- ══════════════ ABSTRACTS ══════════════ -->
+    <div id="page-abstracts" class="page">
+
+      <div class="info-banner blue">
+        <div style="font-size:12px;font-weight:700;color:#1E40AF;margin-bottom:6px;">📝 ช่วงรับบทคัดย่อ · Abstract Submission Period</div>
+        <div style="font-size:14px;font-weight:700;color:var(--text);">15 มีนาคม – 31 พฤษภาคม 2569</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:1px;">March 15 – May 31, 2026</div>
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <div style="flex:1;background:#fff;border-radius:10px;padding:8px;text-align:center;border:0.5px solid #BFDBFE;">
+            <div style="font-size:10px;color:var(--muted);">เปิดรับ</div>
+            <div style="font-size:12px;font-weight:700;color:#1E40AF;">15 มี.ค.</div>
+          </div>
+          <div style="flex:1;background:#fff;border-radius:10px;padding:8px;text-align:center;border:0.5px solid #BFDBFE;">
+            <div style="font-size:10px;color:var(--muted);">ปิดรับ</div>
+            <div style="font-size:12px;font-weight:700;color:var(--red);">31 พ.ค.</div>
+          </div>
+          <div style="flex:1;background:#fff;border-radius:10px;padding:8px;text-align:center;border:0.5px solid #BFDBFE;">
+            <div style="font-size:10px;color:var(--muted);">ประกาศผล</div>
+            <div style="font-size:12px;font-weight:700;color:var(--teal);">30 มิ.ย.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">ขอบเขตหัวข้อ · Scope of Topics</div>
+
+      <div class="abstract-card" onclick="toggleAbs(this)">
+        <div class="abs-id">TRACK A · Social Justice & Human Rights Law</div>
+        <div class="abs-title">ความยุติธรรมทางสังคมและกฎหมายสิทธิมนุษยชน</div>
+        <div class="abs-title-en">Social Justice & Human Rights Law</div>
+        <div class="expand-btn">▼ ดูรายละเอียดหัวข้อ</div>
+        <div class="abs-text">
+          งานวิจัยที่เกี่ยวข้องกับสิทธิมนุษยชนระหว่างประเทศ, ความเท่าเทียมทางเพศและกฎหมาย, การคุ้มครองกลุ่มเปราะบาง, กระบวนการยุติธรรมเชิงสมานฉันท์, และนโยบายสาธารณะที่เชื่อมโยงกับความยุติธรรมทางสังคม<br><br>
+          <em>International human rights law, gender equality and law, protection of vulnerable groups, restorative justice, and public policy linked to social justice.</em>
+        </div>
+        <div class="keywords">
+          <span class="kw">Human Rights</span>
+          <span class="kw">Social Justice</span>
+          <span class="kw">Equality</span>
+          <span class="kw">Restorative Justice</span>
+        </div>
+      </div>
+
+      <div class="abstract-card" onclick="toggleAbs(this)">
+        <div class="abs-id">TRACK B · Sustainability & Environmental Law</div>
+        <div class="abs-title">กฎหมายสิ่งแวดล้อมและการพัฒนาที่ยั่งยืน</div>
+        <div class="abs-title-en">Sustainability & Environmental Law</div>
+        <div class="expand-btn">▼ ดูรายละเอียดหัวข้อ</div>
+        <div class="abs-text">
+          กฎหมายการเปลี่ยนแปลงสภาพภูมิอากาศ, กรอบกฎหมาย ESG, ความรับผิดชอบขององค์กรต่อสิ่งแวดล้อม, กฎหมายทรัพยากรธรรมชาติ, และการบรรลุเป้าหมาย SDGs ผ่านกลไกทางกฎหมาย<br><br>
+          <em>Climate change law, ESG legal frameworks, corporate environmental responsibility, natural resource law, and achieving SDGs through legal mechanisms.</em>
+        </div>
+        <div class="keywords">
+          <span class="kw">Climate Law</span>
+          <span class="kw">ESG</span>
+          <span class="kw">SDGs</span>
+          <span class="kw">Environmental</span>
+        </div>
+      </div>
+
+      <div class="abstract-card" onclick="toggleAbs(this)">
+        <div class="abs-id">TRACK C · Legal Innovation & Technology</div>
+        <div class="abs-title">นวัตกรรมทางกฎหมายและเทคโนโลยี</div>
+        <div class="abs-title-en">Legal Innovation & Technology</div>
+        <div class="expand-btn">▼ ดูรายละเอียดหัวข้อ</div>
+        <div class="abs-text">
+          กฎหมาย AI และจริยธรรม, กฎหมายข้อมูลส่วนบุคคล, LegalTech, กฎหมาย Blockchain และสินทรัพย์ดิจิทัล, การกำกับดูแลเทคโนโลยีใหม่, และการเปลี่ยนแปลงในระบบยุติธรรมดิจิทัล<br><br>
+          <em>AI law and ethics, data protection law, LegalTech, blockchain and digital assets law, regulation of emerging technologies, digital justice transformation.</em>
+        </div>
+        <div class="keywords">
+          <span class="kw">AI Law</span>
+          <span class="kw">LegalTech</span>
+          <span class="kw">Digital Justice</span>
+          <span class="kw">Data Protection</span>
+        </div>
+      </div>
+
+      <div class="abstract-card" onclick="toggleAbs(this)">
+        <div class="abs-id">TRACK D · International Partnerships & Comparative Law</div>
+        <div class="abs-title">ความร่วมมือระหว่างประเทศและกฎหมายเปรียบเทียบ</div>
+        <div class="abs-title-en">International Partnerships & Comparative Law</div>
+        <div class="expand-btn">▼ ดูรายละเอียดหัวข้อ</div>
+        <div class="abs-text">
+          กฎหมายการค้าระหว่างประเทศ, ระบบกฎหมายเปรียบเทียบ ASEAN, ความร่วมมือทางกฎหมายข้ามพรมแดน, การอนุญาโตตุลาการระหว่างประเทศ, และนโยบายกฎหมายระหว่างประเทศในบริบทโลกใหม่<br><br>
+          <em>International trade law, ASEAN comparative legal systems, cross-border legal cooperation, international arbitration, and global legal policy in the new world order.</em>
+        </div>
+        <div class="keywords">
+          <span class="kw">ASEAN Law</span>
+          <span class="kw">Comparative Law</span>
+          <span class="kw">Arbitration</span>
+          <span class="kw">International Trade</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════════════ SPEAKERS ══════════════ -->
+    <div id="page-speakers" class="page">
+
+      <div class="info-banner amber">
+        <div style="font-size:12px;font-weight:700;color:#92400E;margin-bottom:4px;">📢 ผู้ทรงคุณวุฒิ</div>
+        <div style="font-size:12px;color:#78350F;line-height:1.5;">รายชื่อผู้ทรงคุณวุฒิจะยืนยันและประกาศอย่างเป็นทางการในช่วง Phase 1 (มีนาคม – พฤษภาคม 2569)</div>
+      </div>
+
+      <div class="section-label">Theme หลักของการประชุม</div>
+
+      <div class="card" style="margin-bottom:14px;">
+        <div style="font-family:var(--serif);font-size:15px;font-weight:600;color:var(--navy);line-height:1.5;margin-bottom:8px;font-style:italic;">
+          "Global Perspectives on Social Justice and Sustainability: Challenges, Innovations, and Partnerships"
+        </div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">
+          มุมมองระดับโลกด้านความยุติธรรมทางสังคมและความยั่งยืน: ความท้าทาย นวัตกรรม และความร่วมมือ
+        </div>
+      </div>
+
+      <div class="section-label">สาขาวิชาหลัก · Thematic Areas</div>
+
+      <div class="track-card">
+        <div class="track-icon">⚖️</div>
+        <div>
+          <div class="track-name">Social Justice & Human Rights</div>
+          <div class="track-th">ความยุติธรรมทางสังคมและสิทธิมนุษยชน</div>
+        </div>
+      </div>
+      <div class="track-card">
+        <div class="track-icon">🌱</div>
+        <div>
+          <div class="track-name">Sustainability & Environmental Law</div>
+          <div class="track-th">กฎหมายสิ่งแวดล้อมและความยั่งยืน</div>
+        </div>
+      </div>
+      <div class="track-card">
+        <div class="track-icon">💡</div>
+        <div>
+          <div class="track-name">Legal Innovation & Technology</div>
+          <div class="track-th">นวัตกรรมทางกฎหมายและเทคโนโลยี</div>
+        </div>
+      </div>
+      <div class="track-card">
+        <div class="track-icon">🤝</div>
+        <div>
+          <div class="track-name">International Partnerships</div>
+          <div class="track-th">ความร่วมมือระหว่างประเทศ</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ══════════════ PRESENTERS ══════════════ -->
+    <div id="page-presenters" class="page">
+
+      <div class="info-banner green">
+        <div style="font-size:12px;font-weight:700;color:#065F46;margin-bottom:4px;">👥 รายชื่อผู้นำเสนอ · Presenters List</div>
+        <div style="font-size:12px;color:#374151;line-height:1.5;">รายชื่อผู้นำเสนอจะประกาศหลังจากการพิจารณาบทคัดย่อแล้วเสร็จ</div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">ภายหลัง 30 มิถุนายน 2569 · After June 30, 2026</div>
+      </div>
+
+      <div class="section-label">ขั้นตอนสำหรับผู้นำเสนอ · Process for Presenters</div>
+
+      <div class="pres-card">
+        <div class="pres-row">
+          <div class="pres-num" style="background:#EEF2FF;color:#3730A3;">1</div>
+          <div>
+            <div class="pres-name">ส่งบทคัดย่อ · Submit Abstract</div>
+            <div class="pres-affil">ผ่านระบบออนไลน์ของการประชุม</div>
+          </div>
+        </div>
+        <div class="pres-desc">ส่งบทคัดย่อตามแนวทางที่กำหนด โดยระบุ Track ที่ต้องการนำเสนอ</div>
+        <div class="pres-time">📅 ก่อน 31 พฤษภาคม 2569</div>
+      </div>
+
+      <div class="pres-card">
+        <div class="pres-row">
+          <div class="pres-num" style="background:#D1FAE5;color:#065F46;">2</div>
+          <div>
+            <div class="pres-name">รอผลการพิจารณา · Await Review Result</div>
+            <div class="pres-affil">กระบวนการ Peer Review · มิถุนายน 2569</div>
+          </div>
+        </div>
+        <div class="pres-desc">บทคัดย่อจะผ่านการพิจารณาโดยผู้ทรงคุณวุฒิ (Double-blind Peer Review)</div>
+        <div class="pres-time">📢 ประกาศผล 30 มิถุนายน 2569</div>
+      </div>
+
+      <div class="pres-card">
+        <div class="pres-row">
+          <div class="pres-num" style="background:#FEF9EE;color:#92400E;">3</div>
+          <div>
+            <div class="pres-name">ลงทะเบียนและส่ง Full Paper</div>
+            <div class="pres-affil">กรกฎาคม – กันยายน 2569</div>
+          </div>
+        </div>
+        <div class="pres-desc">ลงทะเบียน Early Bird ก่อน 31 สิงหาคม เพื่อรับส่วนลดพิเศษ และส่งบทความฉบับเต็มก่อน 30 กันยายน</div>
+        <div class="pres-time">📅 Early Bird ก่อน 31 ส.ค. | Full Paper ก่อน 30 ก.ย.</div>
+      </div>
+
+      <div class="pres-card">
+        <div class="pres-row">
+          <div class="pres-num" style="background:#FEE2E2;color:#991B1B;">4</div>
+          <div>
+            <div class="pres-name">นำเสนอผลงาน · Present at Conference</div>
+            <div class="pres-affil">คณะนิติศาสตร์ มหาวิทยาลัยเชียงใหม่</div>
+          </div>
+        </div>
+        <div class="pres-desc">นำเสนอผลงานวิชาการในรูปแบบ Oral Presentation หรือ Poster Presentation ตามที่ได้รับการพิจารณา</div>
+        <div class="pres-time">⭐ 20 พฤศจิกายน 2569 · CONFERENCE DAY</div>
+      </div>
+
+      <div class="pres-card">
+        <div class="pres-row">
+          <div class="pres-num" style="background:#EDE9FE;color:#5B21B6;">5</div>
+          <div>
+            <div class="pres-name">E-Proceedings · เผยแพร่ผลงาน</div>
+            <div class="pres-affil">ธันวาคม 2569</div>
+          </div>
+        </div>
+        <div class="pres-desc">บทความที่ผ่านการนำเสนอจะได้รับการตีพิมพ์ใน E-Proceedings ของการประชุม</div>
+        <div class="pres-time">📖 เผยแพร่ธันวาคม 2569</div>
+      </div>
+
+    </div>
+
+    <!-- ══════════════ VENUE ══════════════ -->
+    <div id="page-venue" class="page">
+
+      <div class="venue-hero">
+        <div style="text-align:center;">
+          <div style="font-size:42px;margin-bottom:8px;">🏛️</div>
+          <div style="font-size:15px;font-weight:700;color:var(--navy);">คณะนิติศาสตร์</div>
+          <div style="font-size:13px;color:#4338CA;margin-top:2px;">มหาวิทยาลัยเชียงใหม่</div>
+          <a href="https://maps.google.com/?q=Faculty+of+Law+Chiang+Mai+University" target="_blank"
+             style="display:inline-block;margin-top:10px;background:var(--navy);color:#fff;border-radius:20px;padding:6px 18px;font-size:12px;text-decoration:none;font-family:var(--font);font-weight:600;">
+            📍 Get Directions
+          </a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:12px;">
+        <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px;">ข้อมูลสถานที่จัดงาน</div>
+        <div class="info-row">
+          <span class="info-icon">🏛️</span>
+          <div><div class="info-label">Venue</div><div class="info-val">คณะนิติศาสตร์ มหาวิทยาลัยเชียงใหม่</div></div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🎓</span>
+          <div><div class="info-label">Faculty</div><div class="info-val">Faculty of Law, Chiang Mai University</div></div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <div><div class="info-label">Address</div><div class="info-val">239 ถ.ห้วยแก้ว ต.สุเทพ อ.เมือง จ.เชียงใหม่ 50200</div></div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📅</span>
+          <div><div class="info-label">วันงาน · Date</div><div class="info-val">20 พฤศจิกายน 2569 (Thursday)</div></div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🗓️</span>
+          <div><div class="info-label">เตรียมสถานที่ · Setup</div><div class="info-val">19 พฤศจิกายน 2569</div></div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🌐</span>
+          <div><div class="info-label">Website</div>
+            <div class="info-val">
+              <a href="https://www.law.cmu.ac.th" target="_blank" style="color:var(--navy);">law.cmu.ac.th</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wifi-box">
+        <div class="wifi-title">🛜 Conference WiFi (จะแจ้ง ณ วันงาน)</div>
+        <div class="wifi-row"><span style="color:var(--muted);">Network</span><span style="font-weight:700;">LawCMU-Conf2026</span></div>
+        <div class="wifi-row"><span style="color:var(--muted);">Password</span><span style="font-weight:700;">แจ้งในวันงาน</span></div>
+      </div>
+
+      <div class="section-label">ห้องจัดงาน · Rooms (ประกาศ 8 พ.ย. 2569)</div>
+      <div class="room-grid">
+        <div class="room-card">
+          <div class="room-name">ห้องบรรยายใหญ่</div>
+          <div class="room-sub">Plenary Hall</div>
+          <div class="room-dot" style="background:var(--gold);"></div>
+        </div>
+        <div class="room-card">
+          <div class="room-name">Breakout Rooms</div>
+          <div class="room-sub">Oral Sessions</div>
+          <div class="room-dot" style="background:var(--navy);"></div>
+        </div>
+        <div class="room-card">
+          <div class="room-name">Poster Hall</div>
+          <div class="room-sub">Poster Sessions</div>
+          <div class="room-dot" style="background:var(--teal);"></div>
+        </div>
+        <div class="room-card">
+          <div class="room-name">E-Proceedings</div>
+          <div class="room-sub">ธ.ค. 2569</div>
+          <div class="room-dot" style="background:#7C3AED;"></div>
+        </div>
+      </div>
+
+      <div class="section-label" style="margin-top:16px;">ติดต่อผู้จัด · Contact</div>
+      <div class="card">
+        <div class="info-row">
+          <span class="info-icon">📧</span>
+          <div><div class="info-label">Email</div>
+            <div class="info-val">
+              <a href="mailto:lawconf@cmu.ac.th" style="color:var(--navy);">lawconf@cmu.ac.th</a>
+            </div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">☎️</span>
+          <div><div class="info-label">โทรศัพท์</div>
+            <div class="info-val">
+              <a href="tel:+6653942920" style="color:var(--navy);">053-942-920</a>
+            </div>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🌐</span>
+          <div><div class="info-label">Website</div>
+            <div class="info-val">
+              <a href="https://www.law.cmu.ac.th" target="_blank" style="color:var(--navy);">www.law.cmu.ac.th</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="mailto:lawconf@cmu.ac.th" style="display:block;text-decoration:none;">
+        <button class="contact-btn">✉️ ส่งข้อความถึงผู้จัด · Contact Organizers</button>
+      </a>
+
+    </div>
+
+  </div><!-- /screen -->
+
+  <!-- NAV BAR -->
+  <div class="nav-bar">
+    <button class="nav-item active" onclick="navigate('home', this)">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label">หน้าหลัก</span>
+      <div class="nav-dot"></div>
+    </button>
+    <button class="nav-item" onclick="navigate('timeline', this)">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">แผนงาน</span>
+      <div class="nav-dot"></div>
+    </button>
+    <button class="nav-item" onclick="navigate('abstracts', this)">
+      <span class="nav-icon">📄</span>
+      <span class="nav-label">Abstracts</span>
+      <div class="nav-dot"></div>
+    </button>
+    <button class="nav-item" onclick="navigate('speakers', this)">
+      <span class="nav-icon">🎤</span>
+      <span class="nav-label">Speakers</span>
+      <div class="nav-dot"></div>
+    </button>
+    <button class="nav-item" onclick="navigate('presenters', this)">
+      <span class="nav-icon">👥</span>
+      <span class="nav-label">Presenters</span>
+      <div class="nav-dot"></div>
+    </button>
+    <button class="nav-item" onclick="navigate('venue', this)">
+      <span class="nav-icon">📍</span>
+      <span class="nav-label">Venue</span>
+      <div class="nav-dot"></div>
+    </button>
+  </div>
+
+</div><!-- /app -->
+
+<script>
+  // ── Navigation
+  function navigate(page, btn) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    btn.classList.add('active');
+    document.getElementById('mainScreen').scrollTop = 0;
+  }
+
+  // ── Toggle abstract
+  function toggleAbs(card) {
+    const txt = card.querySelector('.abs-text');
+    const btn = card.querySelector('.expand-btn');
+    txt.classList.toggle('open');
+    btn.textContent = txt.classList.contains('open') ? '▲ ย่อ' : '▼ ดูรายละเอียดหัวข้อ';
+  }
+
+  // ── Live clock
+  function updateClock() {
+    const now = new Date();
+    const h = now.getHours().toString().padStart(2, '0');
+    const m = now.getMinutes().toString().padStart(2, '0');
+    const el = document.getElementById('clock');
+    if (el) el.textContent = h + ':' + m;
+  }
+  updateClock();
+  setInterval(updateClock, 10000);
+
+  // ── Countdown to 20 Nov 2026
+  function updateCountdown() {
+    const conf = new Date('2026-11-20T08:00:00+07:00');
+    const now = new Date();
+    const diff = conf - now;
+    if (diff > 0) {
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-d').textContent = d;
+      document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+      document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+      document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+    } else {
+      ['cd-d','cd-h','cd-m','cd-s'].forEach(id => document.getElementById(id).textContent = '0');
+    }
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
